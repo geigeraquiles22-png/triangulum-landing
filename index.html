@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triangulum Sync — ERP Omnicanal para Latinoamérica</title>
+  <meta name="description" content="POS inteligente, WhatsApp Bot con IA y Marketing Studio en una sola plataforma. Probá gratis hoy — sin tarjeta, sin instalación.">
+  <meta property="og:title" content="Triangulum Sync — ERP Omnicanal para Latinoamérica">
+  <meta property="og:description" content="Automatizá ventas, WhatsApp y marketing en una sola pantalla. IA nativa, 3 idiomas, setup en menos de 5 minutos.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ══════════════════════════════════════════
+       VARIABLES & RESET
+    ══════════════════════════════════════════ */
+    :root {
+      --bg:          #09090b;
+      --bg-2:        #0d0d12;
+      --bg-3:        #111118;
+      --cyan:        #06b6d4;
+      --cyan-glow:   rgba(6,182,212,.18);
+      --cyan-dim:    rgba(6,182,212,.08);
+      --purple:      #8b5cf6;
+      --purple-glow: rgba(139,92,246,.18);
+      --purple-dim:  rgba(139,92,246,.08);
+      --gold:        #C9A84C;
+      --gold-dim:    rgba(201,168,76,.09);
+      --text:        #f8fafc;
+      --muted:       #94a3b8;
+      --dim:         #475569;
+      --border:      rgba(255,255,255,.07);
+      --border-hi:   rgba(255,255,255,.13);
+      --radius:      16px;
+      --radius-sm:   10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ══════════════════════════════════════════
+       HERO CANVAS
+    ══════════════════════════════════════════ */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════════
+       PROGRESS BAR
+    ══════════════════════════════════════════ */
+    #pb {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 60%, var(--gold) 100%);
+      z-index: 9999;
+      border-radius: 0 3px 3px 0;
+      transition: width .12s linear;
+    }
+
+    /* ══════════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 3px; left: 0; right: 0;
+      z-index: 200;
+      padding: 22px 24px;
+      transition: background .35s ease, backdrop-filter .35s ease,
+                  padding .35s ease, border-color .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.blur {
+      background: rgba(9,9,11,.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom-color: var(--border);
+      padding: 14px 24px;
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -.02em;
+    }
+
+    .nav-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+    .nav-brand .hi { color: var(--cyan); }
+
+    .nav-menu {
+      display: none;
+      gap: 30px;
+    }
+
+    @media (min-width: 768px) { .nav-menu { display: flex; } }
+
+    .nav-menu a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-menu a:hover { color: var(--text); }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cyan);
+      color: #000;
+      font-size: .8125rem;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: opacity .2s, transform .2s;
+    }
+    .nav-btn:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* ══════════════════════════════════════════
+       LAYOUT HELPERS
+    ══════════════════════════════════════════ */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 96px 0; }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .6875rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    .label::before {
+      content: '';
+      width: 18px; height: 1.5px;
+      background: var(--cyan);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .h2 {
+      font-size: clamp(1.875rem, 4vw, 2.875rem);
+      font-weight: 900;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .sub {
+      font-size: 1.0625rem;
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 540px;
+    }
+
+    /* ══════════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════════ */
+    .r {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .65s cubic-bezier(.22,.61,.36,1),
+                  transform .65s cubic-bezier(.22,.61,.36,1);
+    }
+    .r.on { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .r { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ══════════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════════ */
+    .btn-p {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--cyan), #0891b2);
+      color: #fff;
+      font-size: .9375rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 36px rgba(6,182,212,.22);
+      transition: transform .22s, box-shadow .22s;
+    }
+    .btn-p:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(6,182,212,.38); }
+    .btn-p:active { transform: translateY(0); }
+
+    .btn-s {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-size: .9375rem;
+      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 10px;
+      transition: background .2s, border-color .2s, transform .22s;
+    }
+    .btn-s:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22); transform: translateY(-2px); }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      padding: 130px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle background gradients */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% -5%, rgba(6,182,212,.07) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 45% at 85% 65%, rgba(139,92,246,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 30% at 10% 80%, rgba(6,182,212,.04) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* dot-grid texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    @media (min-width: 920px) {
+      .hero-inner { flex-direction: row; text-align: left; gap: 72px; }
+    }
+
+    .hero-text { flex: 1; order: 2; }
+    @media (min-width: 920px) { .hero-text { order: 1; } }
+
+    .hero-vis { order: 1; flex-shrink: 0; }
+    @media (min-width: 920px) { .hero-vis { order: 2; } }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(6,182,212,.28);
+      background: rgba(6,182,212,.06);
+      color: var(--cyan);
+      font-size: .6875rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .badge-dot {
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.7); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.375rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -.04em;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .hero-h1 .c { color: var(--cyan); }
+    .hero-h1 .p { color: var(--purple); }
+
+    .hero-p {
+      font-size: clamp(1rem, 2vw, 1.175rem);
+      color: var(--muted);
+      line-height: 1.72;
+      margin-bottom: 40px;
+      max-width: 490px;
+    }
+    @media (min-width: 920px) { .hero-p { max-width: 100%; } }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    @media (min-width: 920px) { .hero-ctas { justify-content: flex-start; } }
+
+    .hero-proof {
+      margin-top: 20px;
+      font-size: .8125rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+    @media (min-width: 920px) { .hero-proof { justify-content: flex-start; } }
+
+    .hero-proof::before {
+      content: '✓';
+      color: var(--cyan);
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    /* ── Rings + Triangle ── */
+    .rings-wrap {
+      position: relative;
+      width: 270px; height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 920px) {
+      .rings-wrap { width: 340px; height: 340px; }
+    }
+
+    .ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .r1 {
+      width: 188px; height: 188px;
+      border: 1.5px solid transparent;
+      border-top-color:  var(--cyan);
+      border-right-color: rgba(6,182,212,.3);
+    }
+    .r2 {
+      width: 248px; height: 248px;
+      border: 1px solid transparent;
+      border-bottom-color: var(--purple);
+      border-left-color: rgba(139,92,246,.35);
+    }
+    .r3 {
+      width: 318px; height: 318px;
+      border: 1px dashed rgba(201,168,76,.22);
+      border-top-color: rgba(201,168,76,.55);
+    }
+
+    @media (min-width: 920px) {
+      .r1 { width: 230px; height: 230px; }
+      .r2 { width: 304px; height: 304px; }
+      .r3 { width: 390px; height: 390px; }
+    }
+
+    .tri-svg {
+      width: 114px;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      filter:
+        drop-shadow(0 0 22px rgba(6,182,212,.4))
+        drop-shadow(0 0 55px rgba(139,92,246,.22));
+    }
+
+    @media (min-width: 920px) { .tri-svg { width: 144px; } }
+
+    @keyframes cw    { to { transform: translate(-50%,-50%) rotate(360deg); } }
+    @keyframes ccw   { to { transform: translate(-50%,-50%) rotate(-360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .r1 { animation: cw   8s linear infinite; }
+      .r2 { animation: ccw 15s linear infinite; }
+      .r3 { animation: cw  26s linear infinite; }
+      .tri-svg { animation: float 5.5s ease-in-out infinite; }
+    }
+
+    /* ══════════════════════════════════════════
+       FEATURES
+    ══════════════════════════════════════════ */
+    .features {
+      background: var(--bg-2);
+      border-top:    1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feat-hd { margin-bottom: 56px; }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 768px) {
+      .feat-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .28s, transform .28s;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity .28s;
+    }
+
+    .card:hover { border-color: var(--border-hi); transform: translateY(-5px); }
+    .card:hover::after { opacity: 1; }
+
+    .cc::after { background: linear-gradient(90deg, var(--cyan), transparent 75%); }
+    .cp::after { background: linear-gradient(90deg, var(--purple), transparent 75%); }
+    .cg::after { background: linear-gradient(90deg, var(--gold), transparent 75%); }
+
+    .icon-box {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+
+    .ic { background: var(--cyan-dim); border: 1px solid rgba(6,182,212,.18); }
+    .ip { background: var(--purple-dim); border: 1px solid rgba(139,92,246,.18); }
+    .ig { background: var(--gold-dim); border: 1px solid rgba(201,168,76,.16); }
+
+    .card-h {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .card-p {
+      font-size: .9375rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: .6875rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .tc { background: var(--cyan-dim); color: var(--cyan); }
+    .tp { background: var(--purple-dim); color: var(--purple); }
+    .tg { background: var(--gold-dim); color: var(--gold); }
+
+    /* ══════════════════════════════════════════
+       WHY / STATS
+    ══════════════════════════════════════════ */
+    .why-hd { margin-bottom: 56px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat {
+      background: var(--bg-2);
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 40%; height: 2px;
+      opacity: 0;
+      transition: opacity .35s;
+      border-radius: 2px 2px 0 0;
+    }
+    .stat:hover::before { opacity: 1; }
+    .sc::before { background: var(--cyan); }
+    .sp::before { background: var(--purple); }
+    .sg::before { background: var(--gold); }
+    .sw::before { background: #94a3b8; }
+
+    .stat-n {
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      font-weight: 900;
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .n-c { color: var(--cyan); }
+    .n-p { color: var(--purple); }
+    .n-g { color: var(--gold); }
+    .n-w { color: var(--text); }
+
+    .stat-l {
+      font-size: .8125rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* ══════════════════════════════════════════
+       CTA BAND
+    ══════════════════════════════════════════ */
+    .cta-band {
+      padding: 96px 24px;
+      text-align: center;
+      border-top:    1px solid rgba(6,182,212,.1);
+      border-bottom: 1px solid rgba(139,92,246,.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 30% 50%, rgba(6,182,212,.05), transparent 65%),
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(139,92,246,.06), transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-band > * { position: relative; z-index: 1; }
+
+    .cta-band .label { justify-content: center; }
+
+    .cta-band .h2 {
+      max-width: 600px;
+      margin: 0 auto 14px;
+    }
+
+    .cta-band .sub {
+      max-width: 480px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* ══════════════════════════════════════════
+       FAQ
+    ══════════════════════════════════════════ */
+    .faq { background: var(--bg-2); }
+
+    .faq-wrap {
+      margin-top: 52px;
+      max-width: 740px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color .22s;
+    }
+    .faq-item:hover { border-color: var(--border-hi); }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: rgba(255,255,255,.03); }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      color: var(--muted);
+      font-weight: 300;
+      transition: transform .28s, background .28s, border-color .28s, color .28s;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--cyan-dim);
+      border-color: rgba(6,182,212,.3);
+      color: var(--cyan);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .38s cubic-bezier(.4,0,.2,1), padding .25s;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a {
+      max-height: 260px;
+      padding: 0 24px 22px;
+    }
+
+    .faq-a p {
+      font-size: .9375rem;
+      color: var(--muted);
+      line-height: 1.72;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 42px 24px;
+    }
+
+    .foot-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .foot-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .foot-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .foot-brand svg { width: 22px; }
+    .foot-brand .hi { color: var(--cyan); }
+
+    .foot-copy { font-size: .8125rem; color: var(--dim); }
+
+    .foot-links {
+      display: flex;
+      gap: 20px;
+    }
+    .foot-links a { font-size: .8125rem; color: var(--dim); transition: color .2s; }
+    .foot-links a:hover { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <!-- ── Progress bar ── -->
+  <div id="pb"></div>
+
+  <!-- ═══════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════ -->
+  <nav id="nav">
+    <div class="nav-wrap">
+      <a class="nav-brand" href="https://triangulum-sync.vercel.app">
+        <svg viewBox="0 0 26 23" fill="none">
+          <defs>
+            <linearGradient id="nl" x1="0" y1="0" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#06b6d4"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <polygon points="13,1.5 25,21.5 1,21.5" fill="url(#nl)"/>
+        </svg>
+        Triangulum&nbsp;<span class="hi">Sync</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#features">Funcionalidades</a></li>
+        <li><a href="#por-que">Por qué Triangulum</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a class="nav-btn" href="https://triangulum-sync.vercel.app">
+        Empezar gratis
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════
+       HERO
+  ═══════════════════════════════════ -->
+  <section class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-inner">
+
+      <!-- Text -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          ERP Omnicanal · IA Nativa · Latinoamérica
+        </div>
+
+        <h1 class="hero-h1">
+          Tu comercio,<br>
+          en <span class="c">sintonía</span><br>
+          <span class="p">total</span>
+        </h1>
+
+        <p class="hero-p">
+          Vendé por WhatsApp, controlá tu stock y fidelizá clientes — todo desde una sola pantalla. Con IA que habla tu idioma, 24/7.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn-p" href="https://triangulum-sync.vercel.app">
+            Empezar gratis
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn-s" href="https://triangulum-sync.vercel.app">
+            Ver demo en vivo
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 2h10M12 2v10M2 12l10-10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <p class="hero-proof">Sin tarjeta de crédito &nbsp;·&nbsp; Setup en menos de 5 minutos</p>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-vis">
+        <div class="rings-wrap">
+          <div class="ring r3"></div>
+          <div class="ring r2"></div>
+          <div class="ring r1"></div>
+
+          <svg class="tri-svg" viewBox="0 0 160 140" fill="none">
+            <defs>
+              <linearGradient id="tg" x1="0" y1="0" x2="160" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06b6d4"/>
+                <stop offset=".45" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="tg2" x1="80" y1="0" x2="80" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a5f3fc" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="gf" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Main filled triangle -->
+            <polygon points="80,7 153,133 7,133" fill="url(#tg)" opacity=".93" filter="url(#gf)"/>
+            <!-- Stroke overlay -->
+            <polygon points="80,7 153,133 7,133" fill="none" stroke="url(#tg2)" stroke-width="1.2" opacity=".5"/>
+            <!-- Hollow inner -->
+            <polygon points="80,44 121,114 39,114" fill="#09090b" opacity=".38"/>
+            <!-- Center accent -->
+            <circle cx="80" cy="93" r="4.5" fill="white" opacity=".45"/>
+            <circle cx="80" cy="93" r="2" fill="white" opacity=".85"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FEATURES
+  ═══════════════════════════════════ -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="feat-hd r">
+        <div class="label">Funcionalidades</div>
+        <h2 class="h2">Todo lo que tu comercio necesita</h2>
+        <p class="sub">Tres módulos integrados que trabajan juntos para que vos te enfoques en lo que importa: vender.</p>
+      </div>
+
+      <div class="feat-grid">
+
+        <div class="card cc r d1">
+          <div class="icon-box ic">🏪</div>
+          <h3 class="card-h">POS Inteligente</h3>
+          <p class="card-p">Procesá ventas, actualizá stock en tiempo real y aplicá descuentos por cliente — desde tu celular o computadora, sin caja registradora.</p>
+          <div class="tags">
+            <span class="tag tc">Stock en vivo</span>
+            <span class="tag tc">Multi-talle</span>
+            <span class="tag tc">Descuentos VIP</span>
+            <span class="tag tc">Multi-pago</span>
+          </div>
+        </div>
+
+        <div class="card cp r d2">
+          <div class="icon-box ip">💬</div>
+          <h3 class="card-h">WhatsApp Bot IA</h3>
+          <p class="card-p">Un bot multilingüe con IA de Claude que atiende consultas, procesa pedidos y gestiona cobros en WhatsApp Business — las 24 horas, sin intervención manual.</p>
+          <div class="tags">
+            <span class="tag tp">Claude AI</span>
+            <span class="tag tp">ES · PT · EN</span>
+            <span class="tag tp">Cobro automático</span>
+            <span class="tag tp">Live takeover</span>
+          </div>
+        </div>
+
+        <div class="card cg r d3">
+          <div class="icon-box ig">🎯</div>
+          <h3 class="card-h">Marketing Studio</h3>
+          <p class="card-p">Campañas automáticas vía WhatsApp, segmentación avanzada de clientes y recuperación de compradores inactivos. Fidelizá sin esfuerzo manual.</p>
+          <div class="tags">
+            <span class="tag tg">Campañas WA</span>
+            <span class="tag tg">Segmentación</span>
+            <span class="tag tg">Recuperación</span>
+            <span class="tag tg">Analytics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       WHY / STATS
+  ═══════════════════════════════════ -->
+  <section id="por-que">
+    <div class="wrap">
+      <div class="why-hd r">
+        <div class="label">Por qué Triangulum</div>
+        <h2 class="h2">Construido para el comercio latinoamericano</h2>
+        <p class="sub">No un SaaS genérico traducido — una plataforma pensada para la realidad de Argentina, Brasil, México y toda la región.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat sc r">
+          <div class="stat-n n-c">3</div>
+          <div class="stat-l">Idiomas nativos<br>ES · PT · EN</div>
+        </div>
+        <div class="stat sp r d1">
+          <div class="stat-n n-p">24/7</div>
+          <div class="stat-l">Bot IA activo<br>sin interrupciones</div>
+        </div>
+        <div class="stat sg r d2">
+          <div class="stat-n n-g">&lt;5'</div>
+          <div class="stat-l">Setup completo<br>desde cero</div>
+        </div>
+        <div class="stat sw r d3">
+          <div class="stat-n n-w">0</div>
+          <div class="stat-l">Instalación<br>requerida</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       CTA BAND
+  ═══════════════════════════════════ -->
+  <div class="cta-band r">
+    <div class="label">¿Listo para empezar?</div>
+    <h2 class="h2">Transformá tu comercio hoy</h2>
+    <p class="sub">Probá Triangulum Sync gratis, sin tarjeta y sin compromisos. En menos de 5 minutos ya estás operando.</p>
+    <div class="cta-btns">
+      <a class="btn-p" href="https://triangulum-sync.vercel.app">
+        Crear cuenta gratis
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a class="btn-s" href="https://triangulum-sync.vercel.app">Explorar funcionalidades</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       FAQ
+  ═══════════════════════════════════ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="r">
+        <div class="label">Preguntas frecuentes</div>
+        <h2 class="h2">Tenemos las respuestas</h2>
+      </div>
+
+      <div class="faq-wrap">
+
+        <div class="faq-item r">
+          <button class="faq-q" aria-expanded="false">
+            ¿Es gratis para empezar?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Sí. Podés crear tu cuenta y empezar a usar Triangulum Sync sin ningún costo inicial y sin tarjeta de crédito. Explorá todas las funciones y decidí si es lo que necesita tu comercio.</p>
+          </div>
+        </div>
+
+        <div class="faq-item r d1">
+          <button class="faq-q" aria-expanded="false">
+            ¿Necesito instalar algo en mi teléfono o computadora?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>No. Triangulum Sync es 100% en la nube — abrís el navegador y ya podés operar desde cualquier dispositivo. Si querés, también podés instalarlo como app en tu celular Android o iPhone desde el menú del navegador (PWA).</p>
+          </div>
+        </div>
+
+        <div class="faq-item r d2">
+          <button class="faq-q" aria-expanded="false">
+            ¿Funciona con mi WhatsApp Business real?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Sí. Triangulum Sync se conecta con la API oficial de WhatsApp Business Cloud de Meta. Todos los mensajes, pedidos y cobros ocurren en tiempo real en tu número de WhatsApp Business verificado.</p>
+          </div>
+        </div>
+
+        <div class="faq-item r d3">
+          <button class="faq-q" aria-expanded="false">
+            ¿En qué países está disponible?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>En toda Latinoamérica. El soporte para múltiples monedas (ARS, BRL, USD, MXN y más) y métodos de pago locales como CBU/Alias, Pix y SPEI está integrado de fábrica. El bot habla español, portugués e inglés de forma nativa.</p>
+          </div>
+        </div>
+
+        <div class="faq-item r">
+          <button class="faq-q" aria-expanded="false">
+            ¿Puedo pausar el bot y atender yo mismo los chats?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Sí, siempre. Con un solo toque podés pausar el bot IA en cualquier conversación y tomar el control como agente humano. Cuando querés, lo volvés a activar. El bot y vos trabajan en equipo.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════ -->
+  <footer>
+    <div class="foot-inner">
+      <a class="foot-brand" href="https://triangulum-sync.vercel.app">
+        <svg viewBox="0 0 22 20" fill="none">
+          <defs>
+            <linearGradient id="fl" x1="0" y1="0" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#06b6d4"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <polygon points="11,1.5 21.5,18.5 0.5,18.5" fill="url(#fl)"/>
+        </svg>
+        Triangulum&nbsp;<span class="hi">Sync</span>
+      </a>
+
+      <p class="foot-copy">© 2026 Triangulum Sync. Todos los derechos reservados.</p>
+
+      <ul class="foot-links">
+        <li><a href="https://triangulum-sync.vercel.app">Plataforma</a></li>
+        <li><a href="https://triangulum-sync.vercel.app">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════ -->
+  <script>
+    /* ── Progress bar + Navbar blur ── */
+    const pb  = document.getElementById('pb');
+    const nav = document.getElementById('nav');
+    let ticking = false;
+
+    function onScroll() {
+      const scrollTop  = window.scrollY;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width   = scrollable > 0 ? (scrollTop / scrollable * 100) + '%' : '0%';
+      nav.classList.toggle('blur', scrollTop > 50);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => { onScroll(); ticking = false; });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    /* ── Scroll Reveal ── */
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+
+      document.querySelectorAll('.r').forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll('.r').forEach(el => el.classList.add('on'));
+    }
+
+    /* ── FAQ Accordion ── */
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ── Smooth scroll for nav links ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+  <!-- ═══════════════════════════════════
+       HERO NETWORK CANVAS
+  ═══════════════════════════════════ -->
+  <script>
+  (function () {
+    const canvas = document.getElementById('hero-canvas');
+    const ctx    = canvas.getContext('2d');
+    const hero   = document.querySelector('.hero');
+
+    const CYAN   = '#06b6d4';
+    const PURPLE = '#8b5cf6';
+    const GOLD   = '#C9A84C';
+
+    function hexRgb(h) {
+      return parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16);
+    }
+
+    const NODE_DEFS = [
+      { fx: 0.08, fy: 0.18, icon: '🏪', color: CYAN   },
+      { fx: 0.87, fy: 0.13, icon: '💬', color: PURPLE  },
+      { fx: 0.07, fy: 0.72, icon: '🛒', color: CYAN   },
+      { fx: 0.91, fy: 0.75, icon: '📊', color: PURPLE  },
+      { fx: 0.47, fy: 0.08, icon: '📱', color: CYAN   },
+      { fx: 0.53, fy: 0.91, icon: '💳', color: GOLD    },
+      { fx: 0.17, fy: 0.50, icon: '⚡', color: PURPLE  },
+    ];
+
+    const CROSS = [[0,4],[1,3],[2,5]];
+
+    let nodes = [], particles = [];
+    let hubX = 0, hubY = 0;
+    let t = 0, raf;
+
+    function buildNodes() {
+      nodes = NODE_DEFS.map(function(d, i) {
+        return {
+          fx: d.fx, fy: d.fy, icon: d.icon, color: d.color,
+          baseX: d.fx * canvas.width,
+          baseY: d.fy * canvas.height,
+          x:     d.fx * canvas.width,
+          y:     d.fy * canvas.height,
+          phase: (i / NODE_DEFS.length) * Math.PI * 2,
+          sx:    0.28 + (i * 0.07) % 0.22,
+          sy:    0.21 + (i * 0.09) % 0.18,
+          amp:   13 + (i * 7) % 17,
+        };
+      });
+    }
+
+    function buildParticles() {
+      particles = [];
+      nodes.forEach(function(n, i) {
+        particles.push({ from: n, toHub: true,  toNode: null,     t: i / nodes.length,      speed: 0.0022 + (i * 0.0004) % 0.003 });
+      });
+      CROSS.forEach(function(pair, i) {
+        particles.push({ from: nodes[pair[0]], toHub: false, toNode: nodes[pair[1]], t: i * 0.33, speed: 0.0015 + i * 0.0005 });
+      });
+    }
+
+    function resize() {
+      canvas.width  = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+      hubX = canvas.width  * (canvas.width < 920 ? 0.50 : 0.695);
+      hubY = canvas.height * (canvas.width < 920 ? 0.28 : 0.50);
+      buildNodes();
+      buildParticles();
+    }
+
+    function drawLine(x1, y1, x2, y2, color, alpha) {
+      var g = ctx.createLinearGradient(x1, y1, x2, y2);
+      var rgb = hexRgb(color);
+      g.addColorStop(0,    'rgba('+rgb+',0)');
+      g.addColorStop(0.25, 'rgba('+rgb+','+alpha+')');
+      g.addColorStop(0.75, 'rgba('+rgb+','+alpha+')');
+      g.addColorStop(1,    'rgba('+rgb+',0)');
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = g;
+      ctx.lineWidth   = 0.65;
+      ctx.stroke();
+    }
+
+    function drawNode(n) {
+      var rgb = hexRgb(n.color);
+      ctx.save();
+      ctx.shadowBlur  = 18;
+      ctx.shadowColor = n.color;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 23, 0, Math.PI * 2);
+      ctx.fillStyle   = 'rgba('+rgb+',0.10)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba('+rgb+',0.50)';
+      ctx.lineWidth   = 1;
+      ctx.stroke();
+      ctx.restore();
+      ctx.font = '15px serif';
+      ctx.textAlign    = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(n.icon, n.x, n.y + 1);
+    }
+
+    function drawParticle(p) {
+      var tx  = p.toHub ? hubX : p.toNode.x;
+      var ty  = p.toHub ? hubY : p.toNode.y;
+      var rgb = hexRgb(p.from.color);
+      for (var i = 3; i >= 0; i--) {
+        var tt = Math.max(0, p.t - i * 0.018);
+        var px = p.from.x + (tx - p.from.x) * tt;
+        var py = p.from.y + (ty - p.from.y) * tt;
+        var r  = i === 0 ? 2.8 : Math.max(0.4, 2.8 - i * 0.55);
+        var a  = i === 0 ? 0.95 : Math.max(0, 0.28 - i * 0.07);
+        if (i === 0) { ctx.save(); ctx.shadowBlur = 10; ctx.shadowColor = p.from.color; }
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba('+rgb+','+a+')';
+        ctx.fill();
+        if (i === 0) ctx.restore();
+      }
+    }
+
+    function drawHubGlow() {
+      var pulse = (Math.sin(t * 1.4) + 1) / 2;
+      var g = ctx.createRadialGradient(hubX, hubY, 0, hubX, hubY, 90);
+      g.addColorStop(0,   'rgba(201,168,76,'+(0.10 + pulse * 0.06)+')');
+      g.addColorStop(0.4, 'rgba(139,92,246,0.05)');
+      g.addColorStop(1,   'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(hubX, hubY, 90, 0, Math.PI * 2);
+      ctx.fill();
+      var ringR = 74 + pulse * 18;
+      ctx.beginPath();
+      ctx.arc(hubX, hubY, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(201,168,76,'+(0.06 + pulse * 0.07)+')';
+      ctx.lineWidth   = 1;
+      ctx.stroke();
+    }
+
+    function frame() {
+      t += 0.009;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      nodes.forEach(function(n) {
+        n.x = n.baseX + Math.sin(t * n.sx + n.phase)        * n.amp;
+        n.y = n.baseY + Math.cos(t * n.sy + n.phase * 1.4)  * (n.amp * 0.65);
+      });
+
+      particles.forEach(function(p) { p.t += p.speed; if (p.t > 1) p.t = 0; });
+
+      drawHubGlow();
+
+      nodes.forEach(function(n) { drawLine(n.x, n.y, hubX, hubY, n.color, 0.20); });
+      CROSS.forEach(function(pair) { drawLine(nodes[pair[0]].x, nodes[pair[0]].y, nodes[pair[1]].x, nodes[pair[1]].y, nodes[pair[0]].color, 0.10); });
+
+      particles.forEach(drawParticle);
+      nodes.forEach(drawNode);
+
+      raf = requestAnimationFrame(frame);
+    }
+
+    function drawStatic() {
+      nodes.forEach(function(n) { drawLine(n.x, n.y, hubX, hubY, n.color, 0.14); });
+      CROSS.forEach(function(pair) { drawLine(nodes[pair[0]].x, nodes[pair[0]].y, nodes[pair[1]].x, nodes[pair[1]].y, nodes[pair[0]].color, 0.08); });
+      nodes.forEach(drawNode);
+    }
+
+    function init() {
+      resize();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        drawStatic();
+        return;
+      }
+      frame();
+      var resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          cancelAnimationFrame(raf);
+          resize();
+          frame();
+        }, 120);
+      }, { passive: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>

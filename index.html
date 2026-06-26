@@ -774,6 +774,93 @@
     }
     .foot-links a { font-size: .8125rem; color: var(--dim); transition: color .2s; }
     .foot-links a:hover { color: var(--muted); }
+
+    /* ══════════════════════════════════════════
+       PLANES
+    ══════════════════════════════════════════ */
+    .planes {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .planes-hd { margin-bottom: 52px; }
+
+    .planes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 768px) {
+      .planes-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .plan-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: border-color .28s, transform .28s;
+    }
+    .plan-card:hover { border-color: var(--border-hi); transform: translateY(-4px); }
+
+    .plan-card.featured {
+      border-color: rgba(6,182,212,.38);
+      background: rgba(6,182,212,.025);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--cyan);
+      color: #000;
+      font-size: .625rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1.1875rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+    .plan-card.featured .plan-name { color: var(--cyan); }
+
+    .plan-price {
+      font-size: 2.375rem;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      line-height: 1;
+      color: var(--text);
+    }
+    .plan-price em { font-size: .875rem; font-weight: 500; color: var(--muted); font-style: normal; }
+
+    .plan-features {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .pf {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .pf .ok   { color: var(--cyan); flex-shrink: 0; }
+    .pf .soon { color: var(--dim);  flex-shrink: 0; }
   </style>
 </head>
 
@@ -802,6 +889,7 @@
       <ul class="nav-menu">
         <li><a href="#features">Funcionalidades</a></li>
         <li><a href="#por-que">Por qué Triangulum</a></li>
+        <li><a href="#planes">Precios</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
@@ -944,6 +1032,39 @@
           </div>
         </div>
 
+        <div class="card cc r d1">
+          <div class="icon-box ic">📊</div>
+          <h3 class="card-h">Analítica en Tiempo Real</h3>
+          <p class="card-p">Ingresos, ticket promedio, top productos y clientes frecuentes — todo en un dashboard que se actualiza solo. Exportá reportes en PDF o CSV con un clic.</p>
+          <div class="tags">
+            <span class="tag tc">KPIs en vivo</span>
+            <span class="tag tc">Export PDF/CSV</span>
+            <span class="tag tc">Top productos</span>
+          </div>
+        </div>
+
+        <div class="card cp r d2">
+          <div class="icon-box ip">⭐</div>
+          <h3 class="card-h">Clientes VIP con Historial</h3>
+          <p class="card-p">Registrá cada compra de tus clientes frecuentes, aplicá descuentos automáticos y consultá su historial completo en segundos.</p>
+          <div class="tags">
+            <span class="tag tp">Descuentos VIP</span>
+            <span class="tag tp">Historial completo</span>
+            <span class="tag tp">Fidelización</span>
+          </div>
+        </div>
+
+        <div class="card cg r d3">
+          <div class="icon-box ig">📱</div>
+          <h3 class="card-h">Funciona como App Nativa</h3>
+          <p class="card-p">Instalala en tu celular o computadora sin pasar por ninguna tienda de apps. Recibí notificaciones de stock bajo y nuevos mensajes aunque tengas la app cerrada.</p>
+          <div class="tags">
+            <span class="tag tg">Sin App Store</span>
+            <span class="tag tg">Notificaciones push</span>
+            <span class="tag tg">Modo offline</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -973,8 +1094,8 @@
           <div class="stat-l">Setup completo<br>desde cero</div>
         </div>
         <div class="stat sw r d3">
-          <div class="stat-n n-w">0</div>
-          <div class="stat-l">Instalación<br>requerida</div>
+          <div class="stat-n n-w">20+</div>
+          <div class="stat-l">Comercios<br>en beta</div>
         </div>
       </div>
     </div>
@@ -997,6 +1118,62 @@
       <a class="btn-s" href="https://triangulum-sync.vercel.app">Explorar funcionalidades</a>
     </div>
   </div>
+
+  <!-- ═══════════════════════════════════
+       PLANES
+  ═══════════════════════════════════ -->
+  <section class="planes" id="planes">
+    <div class="wrap">
+      <div class="planes-hd r">
+        <div class="label">Precios</div>
+        <h2 class="h2">Elegí tu plan</h2>
+        <p class="sub">Sin contratos, sin sorpresas. Podés cambiar de plan o cancelar cuando quieras.</p>
+      </div>
+
+      <div class="planes-grid">
+
+        <!-- Básico -->
+        <div class="plan-card r d1">
+          <p class="plan-name">Básico</p>
+          <p class="plan-price">$19<em> USD/mes</em></p>
+          <div class="plan-features">
+            <div class="pf"><span class="ok">✓</span> 50 generaciones IA/mes</div>
+            <div class="pf"><span class="ok">✓</span> Hasta 100 productos</div>
+            <div class="pf"><span class="ok">✓</span> POS + WhatsApp + Analítica</div>
+            <div class="pf"><span class="soon">◷</span> Integración Shopify <span style="color:var(--gold);font-size:.75rem">(próximamente)</span></div>
+            <div class="pf"><span class="soon">◷</span> Integración Mercado Libre <span style="color:var(--gold);font-size:.75rem">(próximamente)</span></div>
+          </div>
+        </div>
+
+        <!-- Pro -->
+        <div class="plan-card featured r d2">
+          <span class="plan-badge">Más popular</span>
+          <p class="plan-name">Pro</p>
+          <p class="plan-price">$39<em> USD/mes</em></p>
+          <div class="plan-features">
+            <div class="pf"><span class="ok">✓</span> 100 generaciones IA/mes</div>
+            <div class="pf"><span class="ok">✓</span> Hasta 300 productos</div>
+            <div class="pf"><span class="ok">✓</span> Todo lo del Básico</div>
+            <div class="pf"><span class="ok">✓</span> Exportar reportes PDF/CSV</div>
+            <div class="pf"><span class="ok">✓</span> Clientes VIP ilimitados</div>
+          </div>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan-card r d3">
+          <p class="plan-name">Premium</p>
+          <p class="plan-price">$59<em> USD/mes</em></p>
+          <div class="plan-features">
+            <div class="pf"><span class="ok">✓</span> 500 generaciones IA/mes</div>
+            <div class="pf"><span class="ok">✓</span> Productos ilimitados</div>
+            <div class="pf"><span class="ok">✓</span> Todo lo del Pro</div>
+            <div class="pf"><span class="ok">✓</span> Soporte prioritario</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ═══════════════════════════════════
        FAQ
@@ -1057,6 +1234,36 @@
           </button>
           <div class="faq-a" role="region">
             <p>Sí, siempre. Con un solo toque podés pausar el bot IA en cualquier conversación y tomar el control como agente humano. Cuando querés, lo volvés a activar. El bot y vos trabajan en equipo.</p>
+          </div>
+        </div>
+
+        <div class="faq-item r d1">
+          <button class="faq-q" aria-expanded="false">
+            ¿Puedo exportar mis reportes de ventas?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Sí. Desde Analítica podés descargar tus reportes en PDF o CSV con los datos del período que elijas — ideal para contadores o para tu propio control.</p>
+          </div>
+        </div>
+
+        <div class="faq-item r d2">
+          <button class="faq-q" aria-expanded="false">
+            ¿Funciona sin internet?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Triangulum Sync es una PWA que cachea tu inventario y datos principales. Podés consultar tus productos y clientes aunque no tengas señal.</p>
+          </div>
+        </div>
+
+        <div class="faq-item r d3">
+          <button class="faq-q" aria-expanded="false">
+            ¿Los datos de mi cuenta bancaria están seguros?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Absolutamente. Tus datos bancarios nunca son visibles para nadie más — ni siquiera el bot de WhatsApp los comparte. Triangulum usa cifrado y nunca expone tu CBU, alias ni PIX en ningún mensaje.</p>
           </div>
         </div>
 
